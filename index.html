@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Young Learners</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ffb627'/><path d='M32 10l6 15 16 1-12 11 4 16-14-9-14 9 4-16L10 26l16-1z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Safari = Joshua, Space = Cyrus. Andika is a typeface made for new readers (simple a and g). */
+:root{--sky:#8fd8f2;--ground:#f3c45a;--card:#fff;--ink:#2b2140;--main:#d9480f;--soft:#ffe9b8;--good:#1e8e4e;--bad:#c2410c}
+body.cyrus{--sky:#141b4d;--ground:#2c2f86;--card:#fff;--main:#4338ca;--soft:#e2e4ff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;font:20px/1.4 Andika,"Comic Sans MS",sans-serif;color:var(--ink);background:var(--sky);overflow-x:hidden}
+h1,h2,h3{font-family:"Baloo 2",Andika,sans-serif;font-weight:800;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid #ffb627;outline-offset:3px}
+svg{display:block}
+#app{min-height:100%;position:relative}
+.e{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1.1}
+.big{background:var(--main);color:#fff;border-radius:22px;padding:14px 28px;font:800 24px/1.1 "Baloo 2",sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.22);min-height:60px}
+.stage .big.alt{background:var(--soft)}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.big.alt{background:#fff;color:var(--ink)}
+.big[disabled]{opacity:.45}
+
+/* Login */
+.door{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.door>button{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:50vh}
+.door .scene{position:absolute;inset:0;width:100%;height:100%}
+.door b{position:relative;font:800 clamp(36px,7vw,76px)/1 "Baloo 2",sans-serif;color:#fff;margin-bottom:max(70px,9vh);text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.grown{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#fff;border-radius:99px;padding:10px 20px;font-size:16px;min-height:44px;box-shadow:0 3px 0 rgba(0,0,0,.2);z-index:3;white-space:nowrap}
+@media(max-width:640px){.door{grid-template-columns:1fr}.door b{margin-bottom:26px}.door>button:last-of-type b{margin-bottom:78px}}
+
+/* Password */
+.panel{max-width:980px;margin:0 auto;padding:18px 16px 60px;position:relative;z-index:1}
+.centre{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
+.white{background:var(--card);border-radius:30px;padding:26px;box-shadow:0 10px 0 rgba(0,0,0,.18);width:100%}
+.white h2{font-size:clamp(28px,5vw,42px)}
+.pw{display:block;width:100%;max-width:380px;margin:12px auto;font:700 38px/1.2 Andika,sans-serif;text-align:center;padding:12px;border:4px solid var(--main);border-radius:20px;background:#fff;color:var(--ink)}
+
+/* Home */
+.bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.top{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.top .round{flex:none}
+.round{background:#fff;border-radius:50%;width:60px;height:60px;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.stars{margin-left:auto;background:#fff;border-radius:99px;padding:8px 18px;font:800 26px/1.2 "Baloo 2",sans-serif;display:flex;gap:8px;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.hello{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:end;margin-top:8px}
+.today{background:#fff;border-radius:28px;padding:20px 22px;box-shadow:0 8px 0 rgba(0,0,0,.18);margin-bottom:14px}
+.today h1{font-size:clamp(28px,5vw,44px)}
+.steps{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.steps span{width:58px;height:58px;border-radius:18px;background:var(--soft);display:grid;place-items:center;font-size:30px;position:relative}
+.steps .ok::after{content:"";position:absolute;inset:0;border-radius:18px;background:rgba(30,142,78,.86) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 13l5 5 9-11'/></svg>") center/60% no-repeat}
+.lbl{font-size:28px;margin:28px 0 12px}
+.cyrus .home .lbl{color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.tile{background:#fff;border-radius:26px;padding:16px 10px 14px;box-shadow:0 7px 0 rgba(0,0,0,.18);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tile .e{font-size:58px}
+.tile b{font:800 20px/1.1 "Baloo 2",sans-serif}
+.lv{display:flex;gap:5px}.lv i{width:12px;height:12px;border-radius:50%;background:#d9d6e3}.lv i.on{background:#ffb627}
+.book{display:flex;flex-wrap:wrap;gap:12px;background:#fff;border-radius:26px;padding:18px;box-shadow:0 7px 0 rgba(0,0,0,.18)}
+.book span{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:38px;background:var(--soft)}
+.book .no{font-size:0;border:3px dashed #c9c4d8;background:none}
+@media(max-width:600px){.hello{grid-template-columns:1fr}.hello>div:first-child{width:120px;margin:0 auto -14px}.tiles{grid-template-columns:1fr 1fr}}
+
+/* Activity */
+.play{min-height:100vh;display:flex;flex-direction:column}
+.bar{flex:1;height:18px;border-radius:99px;background:rgba(255,255,255,.55);overflow:hidden}
+.bar i{display:block;height:100%;background:#ffb627;transition:width .4s}
+.stage{background:#fff;border-radius:30px;box-shadow:0 10px 0 rgba(0,0,0,.18);margin-top:16px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;flex:1}
+.ask{display:flex;align-items:center;gap:14px;justify-content:center;font:800 clamp(24px,4vw,34px)/1.15 "Baloo 2",sans-serif}
+.ear{flex:none;width:64px;height:64px;border-radius:50%;background:var(--main);display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.show{font-size:clamp(26px,5vw,40px);display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:center;max-width:100%}
+.show .e{font-size:clamp(46px,10vw,84px)}
+.show .objs{max-width:520px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.show .objs .e{font-size:clamp(34px,7vw,52px)}
+.objs .x{opacity:.28;position:relative}
+.opts{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;width:100%}
+.opt{background:var(--soft);border-radius:24px;min-width:110px;min-height:92px;padding:12px 20px;font-size:clamp(26px,4.6vw,38px);font-weight:700;display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.16);max-width:100%}
+.opt .e{font-size:64px}.opt small{font-size:20px;display:block}
+.opt.long{width:100%;max-width:640px;min-height:68px;font-size:clamp(20px,3.4vw,26px)}
+.opt.no{opacity:.35}.opt.yes{background:var(--good);color:#fff}.glow{animation:glow .8s infinite alternate}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-9px)}50%{transform:translateX(9px)}75%{transform:translateX(-6px)}}
+@keyframes glow{to{box-shadow:0 0 0 8px #ffb627}}
+@keyframes hop{50%{transform:translateY(-12px)}}
+.slots{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.slot{min-width:64px;min-height:72px;border-radius:18px;border:4px dashed #b9b3cc;display:grid;place-items:center;padding:4px 12px;font-size:clamp(26px,4.6vw,38px);font-weight:700}
+.slot.on{border:4px solid var(--good);background:#e4f6ea}
+.slot .e{font-size:44px}.slot small{font-size:16px;font-weight:400;display:block}
+.slots.many .slot{min-width:46px;min-height:50px;font-size:24px;padding:2px 6px;border-width:3px}
+.tapme{font-size:clamp(44px,9vw,64px);transition:transform .2s;padding:4px}
+.tapme.done{opacity:.35;transform:scale(.75)}
+.count{font:800 72px/1 "Baloo 2",sans-serif;color:var(--main);min-height:72px}
+.say{min-height:32px;font-size:22px;font-weight:700}
+.say.g{color:var(--good)}.say.b{color:var(--bad)}
+.mir{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;width:min(420px,100%);position:relative}
+.mir>*{aspect-ratio:1;border-radius:10px;background:#e9e7f3}
+.mir .f{background:var(--main)}
+.mir::after{content:"";position:absolute;left:calc(50% - 3px);top:-10px;bottom:-10px;border-left:6px dashed #ff8a00}
+.page{font-size:clamp(28px,5vw,42px);line-height:1.5;font-weight:400;max-width:740px}
+.w{border-radius:10px;padding:0 4px;display:inline-block}.w:active,.w.on{background:#ffe08a}
+.rec{width:128px;height:128px;border-radius:50%;background:#dc2626;display:grid;place-items:center;box-shadow:0 8px 0 #8f1616;color:#fff}
+.rec.live{animation:pulse 1s infinite alternate}.rec.live i{border-radius:10px}
+.rec i{width:46px;height:46px;border-radius:50%;background:#fff}
+@keyframes pulse{to{box-shadow:0 0 0 20px rgba(220,38,38,.25)}}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.vid{width:min(860px,100%);aspect-ratio:16/9;background:#111;border-radius:20px;overflow:hidden;color:#fff;display:grid;place-items:center}
+.vid iframe{width:100%;height:100%;border:0}
+canvas.tr{width:min(360px,80vw,40vh);touch-action:none;border-radius:22px;background:#fdf8ea}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.conf i{position:absolute;top:-30px;width:16px;height:16px;border-radius:4px;animation:fall 2s forwards linear}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
+
+/* Grown-ups */
+.adult{background:#fff;min-height:100vh;font:17px/1.5 Andika,sans-serif;color:#221c33}
+.adult .in{max-width:940px;margin:0 auto;padding:22px 16px 70px}
+.adult h1{font-size:36px}.adult h2{font-size:26px;margin:34px 0 10px}
+.tabs{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+.btn{background:#ecebf6;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700}
+.btn.on{background:#2b2140;color:#fff}
+.skill{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:6px 20px;padding:14px 0;border-top:1px solid #dcd8ea}
+.skill p{margin:0;font-size:16px;color:#4c4562}
+.meter{height:12px;background:#e6e3f0;border-radius:9px;overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:#1e8e4e}
+.item{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid #dcd8ea}
+.item audio{height:40px;max-width:100%}
+.adult select,.adult input{font:inherit;padding:8px 10px;min-height:44px;border:2px solid #b9b3cc;border-radius:10px;background:#fff;color:inherit}
+.snd{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.snd button{background:#ecebf6;border-radius:12px;min-height:56px;font-size:26px;font-weight:700}
+.snd .has{background:#cdeed9}.snd .live{background:#dc2626;color:#fff}
+@media(max-width:560px){.skill{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ============ SETTINGS FOR THE GROWN-UP ============
+   Leave FIREBASE as null and the site works on each device by itself.
+   To see progress from every device, paste your Firebase web config here:
+   const FIREBASE = {apiKey:"...",authDomain:"...",projectId:"...",appId:"..."}; */
+const FIREBASE = null;
+
+/* ============ SMALL HELPERS ============ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app'), rnd=n=>Math.floor(Math.random()*n), one=a=>a[rnd(a.length)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const some=(a,n)=>mix(a).slice(0,n), rng=(a,b)=>a+rnd(b-a+1);
+const E=(x,c='')=>`<span class="e ${c}">${x}</span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const SVGI={ear:'<svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 8a5 5 0 010 8M18.500 5a9 9 0 010 14" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round"/></svg>',
+ home:'<svg width="34" height="34" viewBox="0 0 24 24" fill="#2b2140"><path d="M12 3L2 12h3v9h5v-6h4v6h5v-9h3z"/></svg>',
+ star:'<svg width="28" height="28" viewBox="0 0 24 24" fill="#ffb627" stroke="#c77f00" stroke-width="1"><path d="M12 2l3 7 7.500.6-5.700 5 1.800 7.400L12 18l-6.600 4 1.800-7.400-5.700-5L9 9z"/></svg>'};
+const WORDS=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+
+/* ============ SAVED PROGRESS (this device) ============ */
+const KEY='play-learn-v1';
+let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=S||{}; S.kids=S.kids||{}; S.pass=S.pass||{}; S.rate=S.rate||.85; S.limit=S.limit||{joshua:20,cyrus:30};
+for(const k of['joshua','cyrus']){const o=S.kids[k]=S.kids[k]||{};o.acts=o.acts||{};o.days=o.days||{};o.stars=o.stars||0}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} Sync.push()};
+
+/* Voice notes stay in this browser (IndexedDB) and are never uploaded. */
+const DB={open(){return this.p||(this.p=new Promise((ok,no)=>{const r=indexedDB.open('play-learn',1);r.onupgradeneeded=()=>{r.result.createObjectStore('notes',{keyPath:'id'});r.result.createObjectStore('sounds',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
+ async run(st,mode,f){const d=await this.open();return new Promise((ok,no)=>{const q=f(d.transaction(st,mode).objectStore(st));q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})},
+ put(st,v){return this.run(st,'readwrite',s=>s.put(v))},all(st){return this.run(st,'readonly',s=>s.getAll()).catch(()=>[])},del(st,id){return this.run(st,'readwrite',s=>s.delete(id))}};
+const SOUNDS={}; DB.all('sounds').then(a=>a.forEach(x=>SOUNDS[x.id]=URL.createObjectURL(x.blob)));
+
+/* ============ TALKING ============ */
+let voice=null;
+function pickVoice(){const v=(window.speechSynthesis&&speechSynthesis.getVoices())||[];
+ voice=v.find(x=>/en[-_]GB/i.test(x.lang)&&/female|sonia|libby|kate|serena|google/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',pickVoice)}
+let keepU, cur=null;
+function hush(){try{speechSynthesis.cancel()}catch(e){} if(cur){cur.pause();cur=null}}
+function speak(t,rate){hush();return new Promise(ok=>{const max=setTimeout(ok,900+t.length*110/S.rate);
+ if(!window.speechSynthesis)return;
+ const u=keepU=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-GB';u.rate=rate||S.rate;u.pitch=1.1;
+ u.onend=()=>{clearTimeout(max);ok()};speechSynthesis.speak(u)})}
+function playUrl(url){hush();return new Promise(ok=>{const a=cur=new Audio(url);a.onended=a.onerror=ok;a.play().catch(ok)})}
+/* Device voices cannot say pure letter sounds well, so a parent can record them in the grown-ups area. */
+const PH={a:'ah',b:'buh',c:'kuh',d:'duh',e:'eh',f:'fff',g:'guh',h:'huh',i:'ih',j:'juh',k:'kuh',l:'ull',m:'mmm',n:'nnn',o:'aw',p:'puh',q:'kwuh',r:'ruh',s:'sss',t:'tuh',u:'uh',v:'vvv',w:'wuh',x:'ks',y:'yuh',z:'zzz'};
+const sound=l=>SOUNDS[l]?playUrl(SOUNDS[l]):speak(PH[l]||l,.8);
+let ac;function ding(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();(ok?[523,659,784]:[300,250]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';const t=ac.currentTime+i*.1;g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.26)})}catch(e){}}
+function confetti(){const d=document.createElement('div');d.className='conf';d.innerHTML=Array.from({length:36},()=>`<i style="left:${rnd(100)}%;background:${one(['#ffb627','#ef476f','#06b6a4','#4f7cff','#8bd450'])};animation-delay:${Math.random()*.6}s"></i>`).join('');document.body.append(d);setTimeout(()=>d.remove(),2800)}
+
+/* ============ PICTURES ============ */
+const LION=`<svg viewBox="0 0 200 190" width="100%"><ellipse cx="100" cy="182" rx="60" ry="7" fill="rgba(0,0,0,.18)"/><path d="M150 160q34-6 30-42" stroke="#e8983a" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="181" cy="114" r="10" fill="#a5511c"/><path d="M62 182q-6-62 38-62t38 62z" fill="#f2ab47"/><path d="M80 182q0-40 20-40t20 40z" fill="#ffe0a3"/><g fill="#a5511c">${Array.from({length:12},(_,i)=>`<circle cx="${100+52*Math.cos(i*Math.PI/6)}" cy="${76+48*Math.sin(i*Math.PI/6)}" r="21"/>`).join('')}</g><circle cx="58" cy="42" r="14" fill="#f2ab47"/><circle cx="142" cy="42" r="14" fill="#f2ab47"/><ellipse cx="100" cy="78" rx="50" ry="46" fill="#ffbf5e"/><ellipse cx="100" cy="98" rx="25" ry="19" fill="#fff0cf"/><circle cx="80" cy="72" r="8" fill="#2b2140"/><circle cx="120" cy="72" r="8" fill="#2b2140"/><circle cx="83" cy="69" r="3" fill="#fff"/><circle cx="123" cy="69" r="3" fill="#fff"/><path d="M91 87h18l-9 9z" fill="#7a3410"/><path d="M100 96v6q-7 9-14 3M100 102q7 9 14 3" stroke="#7a3410" stroke-width="3.500" fill="none" stroke-linecap="round"/><circle cx="66" cy="90" r="7" fill="#ff9a76" opacity=".6"/><circle cx="134" cy="90" r="7" fill="#ff9a76" opacity=".6"/></svg>`;
+const ROBOT=`<svg viewBox="0 0 200 190" width="100%"><ellipse cx="100" cy="184" rx="46" ry="6" fill="rgba(0,0,0,.25)"/><path d="M100 26V10" stroke="#8b93c9" stroke-width="7"/><circle cx="100" cy="10" r="9" fill="#ff5d73"/><path d="M52 128q-26 8-24 34M148 128q26-6 26-36" stroke="#8b93c9" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="174" cy="88" r="11" fill="#38d6c4"/><circle cx="28" cy="164" r="11" fill="#38d6c4"/><rect x="52" y="112" width="96" height="62" rx="24" fill="#dfe4ff"/><path d="M52 146h96v4a24 24 0 01-24 24H76a24 24 0 01-24-24z" fill="#b9c2f5"/><circle cx="82" cy="142" r="8" fill="#ff5d73"/><circle cx="104" cy="142" r="8" fill="#ffb627"/><circle cx="126" cy="142" r="8" fill="#38d6c4"/><rect x="36" y="26" width="128" height="86" rx="34" fill="#f2f4ff"/><rect x="50" y="40" width="100" height="58" rx="24" fill="#1c2260"/><circle cx="80" cy="66" r="11" fill="#38d6c4"/><circle cx="120" cy="66" r="11" fill="#38d6c4"/><circle cx="83" cy="62" r="4" fill="#fff"/><circle cx="123" cy="62" r="4" fill="#fff"/><path d="M84 84q16 11 32 0" stroke="#38d6c4" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 36q12-8 34-8" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`;
+const inner=s=>s.replace(/^<svg[^>]*>|<\/svg>$/g,'');
+const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 0q4-40-16-66M4 0q-2-44 22-70M-1 0V-74" stroke="#6b3f1d" stroke-width="9" fill="none"/><ellipse cx="0" cy="-86" rx="74" ry="20" fill="#3c8a3f"/><ellipse cx="-14" cy="-98" rx="50" ry="16" fill="#57a84c"/></g>`;
+const SAFARI=b=>`<svg class="${b?'scene':'bg'}" viewBox="0 0 600 700" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="s1${b}" x2="0" y2="1"><stop stop-color="#5cc3ee"/><stop offset="1" stop-color="#fff0c2"/></linearGradient></defs><rect width="600" height="700" fill="url(#s1${b})"/><circle cx="470" cy="150" r="58" fill="#ffd34d"/><g fill="#fff" opacity=".9"><ellipse cx="130" cy="120" rx="60" ry="18"/><ellipse cx="160" cy="104" rx="36" ry="20"/><ellipse cx="350" cy="70" rx="46" ry="13"/></g><path d="M0 470q130-90 270-30t330-40v300H0z" fill="#e9b957"/><path d="M0 520q160-60 330-10t270-30v220H0z" fill="#dc9a35"/>${tree(120,500,1)}${tree(500,470,.7)}<path d="M0 610q200-50 600 0v90H0z" fill="#b9741f"/>${b?`<g transform="translate(165 225) scale(1.35)">${inner(LION)}</g>`:''}</svg>`;
+const SPACE=b=>`<svg class="${b?'scene':'bg'}" viewBox="0 0 600 700" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="s2${b}" x2="0" y2="1"><stop stop-color="#0d1240"/><stop offset="1" stop-color="#3a3aa6"/></linearGradient></defs><rect width="600" height="700" fill="url(#s2${b})"/><g fill="#fff">${Array.from({length:60},(_,i)=>`<circle cx="${(i*97)%600}" cy="${(i*61)%520}" r="${1+i%3}" opacity="${.4+(i%4)*.18}"/>`).join('')}</g><circle cx="130" cy="150" r="62" fill="#ff8a5c"/><path d="M72 128q60 22 116 2M69 160q60 24 122 0" stroke="#e0633a" stroke-width="11" fill="none"/><ellipse cx="130" cy="152" rx="104" ry="20" fill="none" stroke="#ffd9a0" stroke-width="9" transform="rotate(-16 130 152)"/><circle cx="490" cy="230" r="36" fill="#38d6c4"/><circle cx="480" cy="220" r="8" fill="#22b3a3"/><circle cx="502" cy="242" r="6" fill="#22b3a3"/><path d="M0 610q300-120 600 0v90H0z" fill="#8d92d8"/><g fill="#7278c4"><ellipse cx="120" cy="640" rx="44" ry="12"/><ellipse cx="470" cy="630" rx="58" ry="14"/><ellipse cx="300" cy="670" rx="40" ry="9"/></g>${b?`<g transform="translate(165 215) scale(1.35)">${inner(ROBOT)}</g>`:''}</svg>`;
+
+const shp=(inside,w=130)=>`<svg width="${w}" height="${w}" viewBox="0 0 100 100" stroke="#2b2140" stroke-width="3" stroke-linejoin="round">${inside}</svg>`;
+const SH={
+ triangle:shp('<path d="M50 12L90 86H10z" fill="#ffb627"/>'),square:shp('<rect x="14" y="14" width="72" height="72" fill="#4f7cff"/>'),
+ rectangle:shp('<rect x="6" y="28" width="88" height="46" fill="#06b6a4"/>'),circle:shp('<circle cx="50" cy="50" r="40" fill="#ef476f"/>'),
+ pentagon:shp('<path d="M50 8L92 40 76 90H24L8 40z" fill="#a78bfa"/>'),hexagon:shp('<path d="M28 12h44l22 38-22 38H28L6 50z" fill="#8bd450"/>'),
+ cube:shp('<path d="M12 34h50v52H12z" fill="#4f7cff"/><path d="M12 34l24-20h50L62 34z" fill="#9db6ff"/><path d="M62 34l24-20v50L62 86z" fill="#3055cc"/>'),
+ cuboid:shp('<path d="M6 44h62v36H6z" fill="#06b6a4"/><path d="M6 44l22-18h66L68 44z" fill="#7fe0d6"/><path d="M68 44l26-18v36L68 80z" fill="#04897c"/>'),
+ sphere:shp('<circle cx="50" cy="50" r="40" fill="#ef476f"/><path d="M10 50q40 20 80 0" fill="none"/><path d="M10 50q40-20 80 0" fill="none" stroke-dasharray="5 5"/>'),
+ cylinder:shp('<path d="M20 22v56q30 20 60 0V22z" fill="#a78bfa"/><ellipse cx="50" cy="22" rx="30" ry="11" fill="#d6c8ff"/>'),
+ cone:shp('<path d="M50 8L84 78q-34 20-68 0z" fill="#ffb627"/><path d="M16 78q34-16 68 0" fill="none" stroke-dasharray="5 5"/>'),
+ pyramid:shp('<path d="M50 10L8 72l48 18z" fill="#8bd450"/><path d="M50 10l6 80 36-26z" fill="#5da22b"/>')};
+const objs=(p,n,gone=0)=>`<div class="objs">${Array.from({length:n},(_,i)=>E(p,i>=n-gone?'x':'')).join('')}</div>`;
+const tenFrame=(n,w=250)=>`<svg width="${w}" viewBox="0 0 ${n>10?208:104} 44" stroke="#2b2140" stroke-width="1.500">${Array.from({length:n>10?20:10},(_,i)=>{const f=i>9?106:2,k=i%10;return`<rect x="${f+(k%5)*20}" y="${2+(k>4?20:0)}" width="20" height="20" fill="#fff"/>`+(i<n?`<circle cx="${f+10+(k%5)*20}" cy="${12+(k>4?20:0)}" r="7.500" fill="#ef476f"/>`:'')}).join('')}</svg>`;
+const rods=n=>{const t=Math.floor(n/10),o=n%10;return`<svg width="150" height="110" viewBox="0 0 150 110" stroke="#2b2140" stroke-width="1">${Array.from({length:t},(_,i)=>Array.from({length:10},(_,j)=>`<rect x="${6+i*15}" y="${4+j*10}" width="10" height="10" fill="#4f7cff"/>`).join('')).join('')}${Array.from({length:o},(_,i)=>`<rect x="${76+(i%4)*16}" y="${64-Math.floor(i/4)*16+30}" width="11" height="11" fill="#ffb627"/>`).join('')}</svg>`};
+const tally=n=>{let s='';for(let i=0;i<n;i++){const g=Math.floor(i/5),k=i%5;s+=k<4?`<path d="M${8+g*38+k*7} 8v36"/>`:`<path d="M${2+g*38} 38l32-24"/>`}return`<svg width="160" height="52" viewBox="0 0 160 52" stroke="#2b2140" stroke-width="3.500" stroke-linecap="round">${s}</svg>`};
+
+/* ============ ROUND MAKERS ============ */
+/* pick: o = options [{h:html,v:value,s:speech}], a = right value */
+const pick=(ask,show,o,a,hint,extra={})=>({k:'pick',ask,show,o:extra.keep?o:mix(o),a,hint,...extra});
+const opt=(h,s)=>({h:String(h),v:String(s??h),s:String(s??h)});
+const nums=(a,lo,hi,n=3)=>{const s=new Set([a]);let g=0;while(s.size<n&&g++<99){const x=a+rng(-3,3);if(x>=lo&&x<=hi)s.add(x)}return[...s].map(x=>opt(x))};
+const build=(ask,show,ans,extra,done,o={})=>({k:'build',ask,show,ans,tiles:mix([...ans,...extra]),done,...o});
+const W=[['cat','🐱'],['dog','🐶'],['pig','🐷'],['hen','🐔'],['sun','☀️'],['bus','🚌'],['hat','🎩'],['bed','🛏️'],['bat','🦇'],['fox','🦊'],['pen','🖊️'],['cup','🥤'],['bug','🐛'],['jam','🍯'],['nut','🥜'],['van','🚐']].filter(x=>x[0]!=='jam');
+const FS=[['b',['⚽','ball'],['🍌','banana'],['🚌','bus'],['🐻','bear']],['s',['☀️','sun'],['🐍','snake'],['🧦','socks'],['⭐','star']],['m',['🐒','monkey'],['🥛','milk'],['🌙','moon'],['🐭','mouse']],['c',['🐱','cat'],['🚗','car'],['🐮','cow'],['🎂','cake']],['f',['🐟','fish'],['🦊','fox'],['🐸','frog'],['🔥','fire']],['d',['🐶','dog'],['🦆','duck'],['🚪','door'],['🥁','drum']],['t',['🌳','tree'],['🐯','tiger'],['🍅','tomato'],['🚜','tractor']]];
+
+const STORIES={
+joshua:[
+ {t:'Hungry Lion',p:[['🦁😫','Little Lion is hungry. His tummy goes rumble, rumble!'],['🦁🐒🍌','Monkey gives Lion a big yellow banana.'],['🦁😋','Yum, yum! Lion says, "Thank you, Monkey!"']],
+  q:[['Who is hungry?',[['🦁','Lion'],['🐘','Elephant'],['🐸','Frog']],'Lion','Look for the one with a mane.'],['What did Monkey give Lion?',[['🍌','banana'],['🎂','cake'],['⚽','ball']],'banana','It is yellow.']],talk:'What do you like to eat when you are hungry?'},
+ {t:'The Lost Chick',p:[['🐥😢','Little Chick is lost. "Cheep, cheep! Where is my mummy?"'],['🐥🐄','Cow says, "Moo! Look by the big tree."'],['🐔🐥','There is Mummy Hen! Chick gets a big hug.']],
+  q:[['Who is lost?',[['🐥','Chick'],['🐄','Cow'],['🐱','Cat']],'Chick','It is small and yellow.'],['How does Chick feel at the end?',[['😀','happy'],['😢','sad'],['😡','angry']],'happy','Chick found Mummy!']],talk:'Who gives you big hugs at home?'},
+ {t:'Splash!',p:[['🥵🦛','It is a hot day. Hippo is very hot.'],['🦛🌊','Hippo runs to the river. Run, run, run!'],['🦛💦','Splash! Now Hippo is cool and happy.']],
+  q:[['Who is hot?',[['🦛','Hippo'],['🦁','Lion'],['🐦','Bird']],'Hippo','He is big and grey.'],['Where does Hippo go?',[['🌊','river'],['🏠','house'],['🚌','bus']],'river','It is full of water.']],talk:'What do you do when it is hot?'}],
+cyrus:[
+ {t:'The Red Kite',p:[['👦🪁','Sam has a red kite. He is at the park with Mum.'],['🌬️🌳','The wind is strong. The kite gets stuck in a tree!'],['👩😀','Mum gets a long stick. The kite is free. Sam claps his hands.']],
+  q:[['Who are the characters?',['Sam and Mum','a cat and a dog','a king'],'Sam and Mum','Characters are the people or animals in a story.'],['What is the setting? Where are they?',['at the park','at school','on a boat'],'at the park','The setting is the place.'],['What happened in the middle?',['The kite got stuck.','Sam went to bed.','Mum made lunch.'],'The kite got stuck.','Think about the tree.'],['Why did Sam clap his hands?',['The kite was free.','He was cold.','He lost his hat.'],'The kite was free.','What did Mum do with the stick?']],talk:'Tell the story of the red kite. Say what happened first, then next, and at the end.'},
+ {t:'The Lost Goat',p:[['👧🐐','Mia has a goat on the farm. His name is Bim.'],['😟🚪','The gate is open. Bim is not there! Mia looks and looks.'],['🥬🐐','Bim is in the shed. He is eating all the cabbages!']],
+  q:[['Who are the characters?',['Mia and Bim','Sam and Mum','two frogs'],'Mia and Bim','Who has the goat? What is his name?'],['What is the setting?',['a farm','a beach','a shop'],'a farm','Where do goats live?'],['What is the problem in the story?',['Bim is lost.','Mia is sick.','It is raining.'],'Bim is lost.','The gate was open.'],['How did Bim get out?',['The gate was open.','He had a key.','He can fly.'],'The gate was open.','Think about the middle of the story.']],talk:'Tell the story of the lost goat. What was the problem? How did it end?'},
+ {t:'The Wet Picnic',p:[['🧺☀️','Dad and Ben pack a big lunch. They go up the hill.'],['🌧️😮','Drip, drop! The rain comes down. The rug gets wet.'],['🏠🥪','They run home and have the picnic on the bed. It is fun!']],
+  q:[['Who are the characters?',['Dad and Ben','Mia and Bim','a lion'],'Dad and Ben','Who packed the lunch?'],['Where do they go first?',['up the hill','to the shop','to school'],'up the hill','Listen to the beginning again.'],['What happened in the middle?',['It rained.','They fell asleep.','They saw a fox.'],'It rained.','Drip, drop!'],['Why did they go home?',['The rug got wet.','They were late.','Ben was sad.'],'The rug got wet.','What did the rain do?']],talk:'Tell the story of the wet picnic. Then say your favourite part, and why you like it.'}]};
+
+const TRACE={0:['M50 20C20 20 20 120 50 120C80 120 80 20 50 20'],1:['M35 38L52 20L52 120'],2:['M25 45C25 10 78 10 75 48C72 75 40 95 25 120L78 120'],3:['M27 32C45 10 78 20 72 45C68 62 52 66 45 66C62 66 80 76 76 96C70 126 35 124 24 106'],4:['M58 20L22 84L82 84','M62 56L62 120'],5:['M32 20L28 64C50 52 80 62 76 92C72 124 36 124 24 108','M32 20L74 20'],6:['M68 22C40 30 24 62 26 92C28 128 76 128 76 94C76 64 34 64 27 88'],7:['M24 20L78 20L42 120'],8:['M70 36C60 12 28 18 30 42C32 66 76 68 74 96C72 126 26 126 26 96C26 70 68 66 70 36'],9:['M74 44C70 14 26 14 26 46C26 76 70 76 74 46L74 120'],
+ J:['M66 20L66 92C66 126 28 126 26 98'],o:['M50 62C16 62 16 114 50 114C84 114 84 62 50 62'],s:['M70 72C62 56 30 58 32 76C34 90 70 86 70 100C70 118 34 118 28 102'],h:['M28 20L28 114','M28 82C36 56 72 56 72 84L72 114'],u:['M28 62L28 94C28 120 64 118 72 96','M72 62L72 114'],a:['M72 72C58 54 24 60 24 88C24 118 62 118 72 98','M72 62L72 114'],c:['M72 72C58 54 24 60 24 88C24 118 60 120 74 102'],t:['M46 30L46 98C46 114 60 116 70 110','M28 62L68 62'],m:['M20 62L20 114','M20 80C26 56 50 58 50 82L50 114','M50 80C56 56 80 58 80 82L80 114']};
+const trace=(g,ask)=>({k:'trace',g,ask});
+const talk=(ask,show,o={})=>({k:'talk',ask,show,...o});
+const vid=(id,t,after)=>({k:'video',id,t,ask:'Watch, and join in!',after});
+
+function storyRounds(kid,seed){const all=STORIES[kid],s=all[seed%all.length],J=kid==='joshua';
+ return[...s.p.map((p,i)=>({k:'page',ask:i?'What happens next?':s.t,pic:p[0],text:p[1]})),
+  ...s.q.map(q=>J?pick(q[0],'',q[1].map(x=>({h:E(x[0])+`<small>${x[1]}</small>`,v:x[1],s:x[1]})),q[2],q[3]):pick(q[0],'',q[1].map(x=>opt(x)),q[2],q[3],{long:1})),
+  {k:'build',ask:J?'Tap the pictures. What happened first?':'Put the story in order. Beginning, middle, end.',show:'',ans:s.p.map(p=>p[1]),tiles:mix(s.p.map(p=>p[1])),face:Object.fromEntries(s.p.map(p=>[p[1],E(p[0])])),labels:J?['First','Next','Last']:['Beginning','Middle','End'],done:s.p.map(p=>p[1]).join(' ')},
+  talk(s.talk,E(s.p[0][0]))]}
+
+/* ============ THE ACTIVITIES ============
+   aim = the target from the school report, in general words, shown to the grown-up only */
+const COUNTY=['🍌','🍎','🥭','⚽','🐟','🦋','🍓','🚗'];
+const A={
+joshua:[
+ {id:'j-count',t:'Feed Monkey',i:'🐒',aim:'Matching numbers to real amounts, and recognising numbers to 10',make:l=>Array.from({length:4},()=>{const n=rng(l===1?1:l===2?3:6,l===1?5:10);return{k:'count',n,p:one(COUNTY),ask:'Tap each one and count out loud!'}})},
+ {id:'j-match',t:'How Many?',i:'🔢',aim:'Linking a numeral to the right group of objects',make:l=>Array.from({length:5},()=>{const h=l===1?5:10,n=rng(1,h),p=one(COUNTY);return pick('Find '+WORDS[n]+'!',`<b style="font-size:96px;line-height:1">${n}</b>`,nums(n,1,h).map(o=>({h:`<div class="show">${objs(p,+o.v)}</div>`,v:o.v,s:WORDS[+o.v]})),String(n),'Count them with your finger.')})},
+ {id:'j-20',t:'Number Train',i:'🚂',aim:'Saying numbers in order, past 10 and up to 20',make:l=>(l===1?[[1,5],[6,10],[1,10]]:l===2?[[6,12],[10,15],[11,20]]:[[11,20],[1,20]]).map(([a,b])=>{const s=Array.from({length:b-a+1},(_,i)=>String(a+i));return build(`Load the train! Start at ${a}. Say each number.`,E('🚂'),s,[],'You counted all the way to '+b+'!',{many:s.length>6})})},
+ {id:'j-blend',t:'Word Magic',i:'🪄',aim:'Blending sounds to read three-letter words',make:l=>some(W,4).map(([w,p])=>l<3?{k:'blend',w,ask:'Tap the sounds. What word do they make?',o:mix([[w,p],...some(W.filter(x=>x[0]!==w&&x[0][0]!==w[0]),2)])}:build('Make the word '+w+'!',E(p),[...w],some([...'bdfgkl'].filter(c=>!w.includes(c)),1),[...w].join(', ')+'. '+w+'!',{letters:1}))},
+ {id:'j-first',t:'Sound Safari',i:'🔤',aim:'Hearing the first sound in a word and matching words that start the same',make:()=>some(FS,5).map(f=>{const[a,b]=some(f.slice(1),2),no=some(FS.filter(x=>x!==f&&!(f[0]==='c'&&x[0]==='k')),2).map(x=>one(x.slice(1)));return pick(`${a[1]}. What starts like ${a[1]}?`,E(a[0])+`<b>${f[0]}</b>`,[b,...no].map(x=>({h:E(x[0])+`<small>${x[1]}</small>`,v:x[1],s:x[1]})),b[1],`Say it slowly. ${a[1]}. ${b[1]}.`)})},
+ {id:'j-name',t:'My Name',i:'✏️',aim:'Writing his name and some letters accurately',make:l=>l===1?['J','o','s'].map(g=>trace(g,'Trace the letter. Start at the green dot.')):l===2?['h','u','a','J'].map(g=>trace(g,'Trace the letter. Start at the green dot.')):[...'Joshua'].map(g=>trace(g,'Write your name! Next letter.'))},
+ {id:'j-write',t:'Write Numbers',i:'🖍️',aim:'Writing numbers to 10 more accurately',make:l=>(l===1?[1,2,3,4]:l===2?[4,5,6,7]:some([2,3,5,6,8,9],4)).map(n=>trace(String(n),`Trace number ${n}. Start at the green dot.`))},
+ {id:'j-story',t:'Story Tree',i:'📖',aim:'Recalling the main events and characters of a story',plays:1,make:(l,n)=>storyRounds('joshua',n)},
+ {id:'j-feel',t:'How I Feel',i:'😀',aim:'Using words to say how he feels, and understanding other people\'s feelings',make:()=>[...some([['Monkey dropped his ice cream. How does he feel?','🐒🍦','sad'],['It is Zebra\'s birthday! How does she feel?','🦓🎂','happy'],['Lion hears loud thunder. How does he feel?','🦁⛈️','scared'],['Someone took Hippo\'s toy. How does he feel?','🦛🧸','angry'],['Elephant played all day. How does he feel?','🐘🌙','sleepy']],3).map(([q,p,a])=>{const f={happy:'😀',sad:'😢',angry:'😡',scared:'😨',sleepy:'😴'};return pick(q,E(p),[a,...some(Object.keys(f).filter(x=>x!==a),2)].map(x=>({h:E(f[x])+`<small>${x}</small>`,v:x,s:x})),a,'Make the face with me.')}),talk(...one([['How do you feel today? Say, I feel...',E('😀😢😴')],['Your friend is sad. What can you say to your friend?',E('😢🫂')],['You want a turn with the ball. How do you ask nicely?',E('⚽')]]))]},
+ {id:'j-sense',t:'Five Senses',i:'👃',aim:'Naming the five senses and the body part for each',make:()=>some([['What do we use to hear a drum?','🥁','👂','ears'],['What do we use to smell a flower?','🌸','👃','nose'],['What do we use to see a rainbow?','🌈','👀','eyes'],['What do we use to taste a mango?','🥭','👅','tongue'],['What do we use to touch a soft rabbit?','🐰','✋','hand']],4).map(([q,p,a,n])=>pick(q,E(p),[[a,n],...some([['👂','ears'],['👃','nose'],['👀','eyes'],['👅','tongue'],['✋','hand']].filter(x=>x[1]!==n),2)].map(x=>({h:E(x[0])+`<small>${x[1]}</small>`,v:x[1],s:x[1]})),n,'Touch your '+n+'!'))},
+ {id:'j-colour',t:'Mix Colours',i:'🎨',aim:'Exploring colour mixing',make:()=>some([['red','yellow','orange'],['blue','yellow','green'],['red','blue','purple'],['red','white','pink']],3).map(([a,b,c])=>{const C={red:'#e11d2e',yellow:'#ffd21f',blue:'#2563eb',white:'#fff',orange:'#ff8a00',green:'#22a04a',purple:'#7c3aed',pink:'#ff9ec4'},d=(x,w=96)=>`<svg width="${w}" height="${w}" viewBox="0 0 100 100"><path d="M50 6c26-4 44 18 42 42s-14 46-44 46S6 76 8 48 26 10 50 6z" fill="${C[x]}" stroke="#2b2140" stroke-width="3"/></svg>`;return pick(`Mix ${a} and ${b}. What colour do you get?`,d(a)+'<b>+</b>'+d(b),[c,...some(['orange','green','purple','pink'].filter(x=>x!==c),2)].map(x=>({h:d(x),v:x,s:x})),c,`${a} and ${b} make ${c}.`)})},
+ {id:'j-talk',t:'Roar and Sing',i:'🎤',aim:'Confidence to speak, sing and answer questions',talky:1,make:()=>some([['Roar like a lion! As loud as you can!','🦁'],['Sing your favourite song for Lion!','🎵'],['Tell me the names of people in your family.','👨‍👩‍👦‍👦'],['What did you play today?','🧸'],['Can you say: big, bigger, biggest?','🐭🐶🐘'],['Count to ten for Lion!','🔟'],['What animal do you like? Why do you like it?','🐘🦒🦓']],2).map(x=>talk(x[0],E(x[1])))},
+ {id:'j-do',t:'Do It!',i:'💪',aim:'Dressing himself, balancing and small jobs',make:()=>some([['Put on your sweater all by yourself!','🧥'],['Walk on a line. Do not fall off!','🤸'],['Hop like a frog five times!','🐸'],['Put your toys in the box!','🧸'],['Wash your hands with soap!','🧼'],['Find five bottle tops or spoons. Count them!','🥄'],['Build a tall tower with blocks!','🧱']],2).map(x=>({k:'do',ask:x[0],show:E(x[1])}))},
+ {id:'j-v1',t:'Cat on the Mat',i:'📺',v:1,aim:'Video: blending c-a-t (Alphablocks)',make:()=>[vid('Uk6Hj0wq-jI','Cat on the Mat'),pick('C, a, t. What word is it?','<b style="font-size:80px">cat</b>',[['🐱','cat'],['🐶','dog'],['🚌','bus']].map(x=>({h:E(x[0]),v:x[1],s:x[1]})),'cat','Say it fast. Cat!')]},
+ {id:'j-v2',t:'Count and Move',i:'📺',v:1,aim:'Video: counting to 20 with actions (Super Simple Songs)',make:()=>[vid('Aq4UAss33qA','Count and Move'),talk('Now you count! How far can you go?',E('🔢'))]},
+ {id:'j-v3',t:"If You're Happy",i:'📺',v:1,aim:'Video: feelings words (Super Simple Songs)',make:()=>[vid('l4WNrvVjiTw',"If You're Happy"),talk('Show me a happy face! What makes you happy?',E('😀'))]},
+ {id:'j-v4',t:'My 5 Senses',i:'📺',v:1,aim:'Video: the five senses (Jack Hartmann)',make:()=>[vid('uW4Lyz52Q8w','My 5 Senses'),pick('What do we use to hear?',E('🎵'),[['👂','ears'],['👃','nose'],['👅','tongue']].map(x=>({h:E(x[0])+`<small>${x[1]}</small>`,v:x[1],s:x[1]})),'ears','Touch your ears!')]}
+],
+cyrus:[
+ {id:'c-read',t:'Read to Zip',i:'📚',aim:'Reading familiar texts with more fluency, and checking and correcting his own reading',talky:1,make:(l,n)=>{const T=[['🐈','The cat is on the bed. She has a nap. Then she gets up and runs to the red hat.'],['🐕','My dog is big. He can run and jump. We go to the park and play with a ball.'],['🐟','I can see ten fish. Six fish are red. The big fish swims up to say hello.'],['🚌','Dad and I go on the bus. It stops at the shop. We get milk, eggs and a mango.'],['🐸','The frog sat on a log. A bee came to look. "Go away, bee," said the frog. "This is my log!"'],['🌙','At night I look at the moon. It is big and bright. I wish I could go up there in a rocket.']];const t=T[n%T.length];return[{k:'read',ask:'Read this to Zip. Tap a word if you get stuck.',pic:t[0],text:t[1]}]}},
+ {id:'c-sense',t:'Does It Fit?',i:'🧩',aim:'Checking that a sentence makes sense while reading',make:()=>some([['🐱','The cat sat on the ___.','mat',['run','blue']],['🌧️','I got wet in the ___.','rain',['ran','bed']],['🐟','A fish can ___.','swim',['sing','swam']],['🛏️','At night I go to ___.','bed',['bad','red']],['🍎','I like to ___ an apple.','eat',['egg','hat']],['🐸','The frog can ___ up.','jump',['jam','just']],['☀️','The sun is very ___.','hot',['hat','hop']],['📖','She will ___ a book.','read',['red','road']],['🚪','Please ___ the door.','shut',['ship','shop']],['🐶','The dog has a long ___.','tail',['tall','ten']]],5).map(([p,s,a,w])=>pick('Which word makes sense?',E(p)+`<div class="page">${s.replace('___','<b>____</b>')}</div>`,[a,...w].map(x=>opt(x)),a,s.replace('___',a),{quiet:1}))},
+ {id:'c-sent',t:'Sentence Rocket',i:'🚀',aim:'Writing complete sentences with a capital letter and correct punctuation',make:l=>some([['The dog can run.','🐶'],['I like red apples.','🍎'],['We go to school.','🏫'],['My mum is kind.','👩'],['The sun is hot.','☀️'],['Can you see me?','👀'],['Where is my hat?','🎩'],['She has a big bag.','🎒'],['It is time for bed.','🛏️']].filter(x=>l>1||x[0].endsWith('.')),4).map(([s,p])=>{const m=s.slice(-1),w=s.slice(0,-1).split(' ');return build(l===1?s.slice(0,-1)+'. Build the sentence!':'Listen. Build the sentence!',E(p),[...w,m],[...(w[0]==='I'?[]:[w[0].toLowerCase()]),m==='.'?'?':'.'],s+' Super sentence!',{speech:'Build this sentence. '+s,hint:'Start with a capital letter. End with a full stop or a question mark.',txt:1})}).concat([{k:'do',ask:'Now write your own sentence on paper. Capital letter first, full stop last. Then read it out loud!',show:E('📝')}])},
+ {id:'c-plural',t:'Plural Lab',i:'🧪',aim:'Making plurals, especially with "es"',make:l=>{const s=[['cat','🐱'],['dog','🐶'],['hat','🎩'],['car','🚗'],['star','⭐']],e=[['box','📦'],['bus','🚌'],['fox','🦊'],['dish','🍽️'],['glass','🥛'],['peach','🍑'],['brush','🖌️'],['dress','👗'],['watch','⌚'],['bench','🪑']].filter(x=>x[0]!=='bench');return mix([...some(e,l===1?3:4),...some(s,l===1?3:2)]).map(([w,p])=>{const es=e.some(x=>x[0]===w),r=w+(es?'es':'s');return pick(`One ${w}. Two...?`,E(p)+E(p)+`<b>${w}</b>`,[w+'s',w+'es'].map(x=>({h:x,v:x,s:x===r?x:'not sure'})),r,es?`${w} ends with ${w.endsWith('sh')||w.endsWith('ch')?w.slice(-2).toUpperCase().split('').join(' '):w.slice(-1)==='s'?'S':'X'}, so we add E S. ${r}.`:`Just add S. ${r}.`,{quiet:1})})}},
+ {id:'c-story',t:'Story Planet',i:'🪐',aim:'Talking about events, characters and settings; beginning, middle and end',make:(l,n)=>storyRounds('cyrus',n)},
+ {id:'c-back',t:'Countdown!',i:'⏱️',aim:'Counting backwards from 20 to 0',make:l=>(l===1?[[5,0],[10,0]]:l===2?[[10,0],[15,8]]:[[20,10],[20,0]]).map(([a,b])=>{const s=Array.from({length:a-b+1},(_,i)=>String(a-i));return build(`Countdown from ${a}! Say each number.`,E('🚀'),s,[],'Blast off!',{many:s.length>7,hint:'Count backwards. Take one away.'})})},
+ {id:'c-100',t:'Comet 100',i:'☄️',aim:'Counting forwards from 1 to 100',make:l=>Array.from({length:6},(_,i)=>{const hi=l===1?40:l===2?70:100,a=i%2?rng(1,Math.floor((hi-10)/10))*10+rng(-1,1):rng(12,hi-3),miss=rng(1,3),q=[0,1,2,3].map(k=>a+k),n=q[miss];return pick('Which number is missing?',q.map(x=>`<span class="slot ${x===n?'':'on'}">${x===n?'?':x}</span>`).join(''),[n,...some([n+10,n-1===0?n+2:n-1,n+1,n-10].filter(x=>x>0&&x<=100),2)].map(x=>opt(x)),String(n),`Count on from ${a}. The missing number is ${n}.`)})},
+ {id:'c-ten',t:'Make Ten',i:'🔟',aim:'Knowing the pairs of numbers that make 10',make:l=>Array.from({length:6},()=>{const a=rng(1,9),b=10-a;return pick(`${a} and what make ten?`,(l<3?tenFrame(a):'')+`<b>${a} + ? = 10</b>`,nums(b,0,10,l===1?3:4),String(b),l<3?'Count the empty boxes.':`${a} and ${b} make ten.`)})},
+ {id:'c-ways',t:'Number Disguise',i:'🥸',aim:'Showing numbers in different ways (tens and ones, tallies, words, ten-frames)',make:l=>Array.from({length:6},(_,i)=>{const hi=l===1?12:20,n=rng(l===3?11:3,hi),ways=[tenFrame,rods,tally,x=>WORDS[x]],f=ways[i%4],o=[n,...some([n-1,n+1,n+2,n-2].filter(x=>x>0&&x<=20),2)];return pick(`Find another way to show ${n}.`,`<b style="font-size:88px;line-height:1">${n}</b>`,o.map(x=>({h:f===tenFrame?tenFrame(x,x>10?230:150):f(x),v:String(x),s:WORDS[x]})),String(n),n>10?`${n} is one ten and ${n-10} ones.`:'Count carefully, one by one.',{quiet:i%4===3})})},
+ {id:'c-prob',t:'Space Problems',i:'👽',aim:'Solving simple word problems with objects',make:l=>Array.from({length:5},(_,i)=>{const hi=l===1?6:l===2?10:16;if(i%2){const a=rng(4,hi),b=rng(1,Math.min(a-1,5)),[p,w,v]=one([['🍪','cookies','eats'],['⚽','balls','loses'],['🎈','balloons','pops']]);return pick(`Zip has ${a} ${w}. He ${v} ${b}. How many are left?`,objs(p,a,b),nums(a-b,0,20),String(a-b),`Count the bright ones. ${a} take away ${b} is ${a-b}.`)}
+  const a=rng(2,hi-2),b=rng(1,Math.min(6,hi-a)),[p,w]=one([['⭐','stars'],['🍎','apples'],['🚗','cars'],['🥭','mangoes']]);return pick(`You have ${a} ${w}. Zip gives you ${b} more. How many now?`,objs(p,a)+'<b>+</b>'+objs(p,b),nums(a+b,1,20),String(a+b),`Count them all. ${a} add ${b} is ${a+b}.`)})},
+ {id:'c-mirror',t:'Mirror Planet',i:'🦋',aim:'Recognising a line of symmetry',make:l=>{const g=(s,line)=>`<svg width="190" height="190" viewBox="0 0 100 100"><g fill="#ef476f" stroke="#2b2140" stroke-width="2.500" stroke-linejoin="round">${s}</g><path d="${line}" stroke="#ff8a00" stroke-width="4" stroke-dasharray="7 5"/></svg>`,V='M50 2V98',H='M2 50H98',he='<path d="M50 88C10 60 8 20 32 18c10 0 16 8 18 14 2-6 8-14 18-14 24 2 22 42-18 70z"/>',ar='<path d="M8 38h48V18l36 32-36 32V62H8z"/>',tr='<path d="M50 12L90 86H10z"/>',sq='<rect x="16" y="16" width="68" height="68"/>',
+  P=[[he,V,1],[he,H,0],[ar,H,1],[ar,V,0],[tr,V,1],[tr,H,0],[sq,V,1],[sq,H,1]];
+  const mir=()=>{const c=l===1?4:l===2?6:8,s=new Set();while(s.size<c)s.add(rnd(5)*10+rnd(3));return{k:'mirror',cells:[...s],ask:'Make both sides the same!'}};
+  return[mir(),...some(P,3).map(([s,ln,y])=>pick('Fold on the orange line. Do both sides match?',g(s,ln),[{h:'Yes',v:'1',s:'yes'},{h:'No',v:'0',s:'no'}],String(y),y?'Both sides are the same. It is a line of symmetry.':'The two sides are different. It is not a line of symmetry.',{keep:1})),mir()]}},
+ {id:'c-shape',t:'Shape Detective',i:'🕵️',aim:'Describing 2D and 3D shapes with the right words (sides, corners, faces, edges, vertices)',make:l=>{const o=(a,b)=>[a,...some(b.filter(x=>x!==a),2)].map(x=>({h:SH[x]+`<small>${x}</small>`,v:x,s:x})),d2=['triangle','square','rectangle','circle','pentagon','hexagon'],d3=['cube','cuboid','sphere','cylinder','cone','pyramid'];
+  const R2=[['I have 3 straight sides and 3 corners.','triangle'],['I have 4 equal sides and 4 corners.','square'],['I have no corners. My side is curved.','circle'],['I have 5 straight sides.','pentagon'],['I have 6 straight sides.','hexagon'],['I have 2 long sides and 2 short sides.','rectangle']],R3=[['I have 6 square faces.','cube'],['I have no flat faces. I roll like a ball.','sphere'],['I have 2 flat circle faces and a curved surface.','cylinder'],['I have 1 flat circle face and a point at the top.','cone'],['I have a square base and triangle faces.','pyramid'],['I have 6 flat faces, like a cereal box.','cuboid']];
+  const N=[['triangle','sides',3],['square','corners',4],['pentagon','sides',5],['hexagon','corners',6],['cube','faces',6],['cube','vertices',8],['cuboid','faces',6],['cylinder','flat faces',2],['pyramid','faces',5]];
+  const t=one(l===1?d2:d3);return[...some(l===1?R2:R3,3).map(([q,a])=>pick(q+' What am I?','',o(a,l===1?d2:d3),a,q)),...some(l===1?N.slice(0,4):N,2).map(([s,w,n])=>pick(`How many ${w} does a ${s} have?`,SH[s],nums(n,0,9),String(n),`A ${s} has ${n} ${w}.`)),talk(`Tell Zip about this shape. Say its name. Then talk about its ${l===1?'sides and corners':'faces, edges and corners'}.`,SH[t])]}},
+ {id:'c-log',t:"Captain's Log",i:'🎙️',aim:'Speaking confidently, asking questions and giving reasons with "because"',talky:1,make:()=>some([['Which is better, a cat or a dog? Say why. Use the word because.','🐱🐶'],['Would you like to go to the moon? Why, or why not?','🌙🚀'],['What is your favourite food? Tell me why.','🍛🍕🥭'],['You want to join a game. What do you say to your friends?','⚽👦👧'],['Think of a question to ask a lion. Ask it!','🦁❓'],['What did you do today? Say what came first, next and last.','🕐'],['Is it better to play inside or outside? Say because.','🏠🌳'],['Your friend has a different idea. What can you say?','💭👫']],2).map(x=>talk(x[0],E(x[1])))},
+ {id:'c-do',t:'Solo Missions',i:'🎖️',aim:'Working independently, following routines and taking turns',make:()=>some([['Pack your school bag all by yourself.','🎒'],['Make your bed without help.','🛏️'],['Read one page of a real book to someone.','📖'],['Play a game and take turns. Say: your turn!','🎲'],['Find 3 things that look like a cylinder.','🥫'],['Count 20 jumps. Then count back down!','🤾'],['Set the table. Count the spoons.','🥄'],['Finish one job before you start a new one.','✅']],2).map(x=>({k:'do',ask:x[0],show:E(x[1])}))},
+ {id:'c-v1',t:'The Sentence Song',i:'📺',v:1,aim:'Video: capital letters and full stops (Scratch Garden)',make:()=>[vid('gghvLTSS-eQ','The Sentence Song'),pick('Which sentence is right?','',['The cat is big.','the cat is big.','The cat is big'].map(x=>({h:x,v:x,s:'Look at the start and the end.'})),'The cat is big.','Capital letter at the start. Full stop at the end.',{long:1})]},
+ {id:'c-v2',t:'Count to 100',i:'📺',v:1,aim:'Video: counting to 100 with exercise (Jack Hartmann)',make:()=>[vid('JxaXmTokjqI','Count to 100'),pick('What comes after 39?','<b>39, ?</b>',['40','30','49'].map(x=>opt(x)),'40','38, 39, 40!')]},
+ {id:'c-v3',t:'Meet Number Ten',i:'📺',v:1,aim:'Video: what makes 10 (Numberblocks)',make:()=>[vid('ZNNUo-uQYwQ','Ten'),pick('7 and what make ten?',tenFrame(7),['3','2','4'].map(x=>opt(x)),'3','Count the empty boxes.')]},
+ {id:'c-v4',t:'S or ES?',i:'📺',v:1,aim:'Video: plurals with s and es (Tiny Teaching Tube)',make:()=>[vid('UJNsuNMTvgE','Plurals'),pick('One box. Two...?',E('📦📦'),[{h:'boxes',v:'boxes',s:'boxes'},{h:'boxs',v:'boxs',s:'look again'}],'boxes','Box ends with X, so add E S.')]},
+ {id:'c-v5',t:'Tell a Story',i:'📺',v:1,aim:'Video: beginning, middle and end (GRASPhopper)',make:()=>[vid('bS4bQ0gG8Oo','Retell a story'),talk('Tell Zip a story you know. Beginning, middle and end.',E('📖'))]},
+ {id:'c-v6',t:'3D Shapes',i:'📺',v:1,aim:'Video: faces, edges and vertices (Tiny Tunes)',make:()=>[vid('hGD-omqAOPI','3D Shapes'),pick('How many faces does a cube have?',SH.cube,['6','4','8'].map(x=>opt(x)),'6','Think of a dice.')]},
+ {id:'c-v7',t:'Symmetry',i:'📺',v:1,aim:'Video: lines of symmetry (Twinkl)',make:()=>[vid('dZEmtIBGIHY','Symmetry'),talk('Look around the room. Find something with two sides that match. Tell Zip what it is!',E('🦋'))]}
+]};
+const KID={joshua:{name:'Joshua',buddy:'Lion',art:LION,bg:SAFARI,pass:'Joshua1',stick:['🦁','🐘','🦒','🦓','🐒','🐊','🦛','🦏','🐆','🦩','🐢','🦋','🐍','🦜','🐃','🦅','🐗','🦎'],hi:'Hello Joshua! Lion is happy to see you!',steps:4},
+ cyrus:{name:'Cyrus',buddy:'Zip',art:ROBOT,bg:SPACE,pass:'Cyrus2',stick:['🚀','🌍','🌙','🪐','⭐','☄️','🛰️','👽','🤖','🛸','🔭','👨‍🚀','🌟','🌌','☀️','🌠','📡','🏆'],hi:'Welcome back, Captain Cyrus! Ready for your mission?',steps:5}};
+
+/* ============ SCREENS ============ */
+let kid=null, tok=0, playing=false;
+const go=()=>{tok++;hush();stopRec();playing=false;scrollTo(0,0);return tok};
+const passOf=k=>typeof S.pass[k]==='string'&&S.pass[k]||KID[k].pass, plain=t=>t.toLowerCase().replace(/\s+/g,''); /* capitals and spaces do not matter */
+
+function login(){go();kid=null;document.body.className='';
+ app.innerHTML=`<div class="door"><button id="in-joshua" aria-label="Joshua">${SAFARI(1)}<b>Joshua</b></button><button id="in-cyrus" aria-label="Cyrus">${SPACE(1)}<b>Cyrus</b></button></div><button class="grown" id="grown">For grown-ups</button>`;
+ $('#in-joshua').onclick=()=>pass('joshua');$('#in-cyrus').onclick=()=>pass('cyrus');$('#grown').onclick=()=>gate(adult)}
+
+function pass(k){go();document.body.className=k;const n=KID[k].name;
+ app.innerHTML=KID[k].bg('')+`<div class="panel centre"><div style="width:150px">${KID[k].art}</div><form class="white" style="max-width:560px"><h2>Hello ${n}!</h2><label for="pw">Type your password</label><input id="pw" class="pw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="say b" role="status"></div><button class="big">Go!</button></form><button class="big alt" id="back">Not ${n}?</button></div>`;
+ speak(`Hello ${n}! Type your password.`);$('#back').onclick=login;$('#pw').focus();
+ $('form').onsubmit=e=>{e.preventDefault();if(plain($('#pw').value)===plain(passOf(k))){ding(1);$('#pw').blur();kid=k;home(1)}else{ding(0);const w=$('.white');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');$('#pw').value='';$('#pw').focus();msg('Oops! Try again.','b');speak('Oops! Try again.')}}}
+
+const K=()=>S.kids[kid], stat=(k,id)=>S.kids[k].acts[id]||{plays:0,right:0,total:0,level:1,up:0,last:''};
+const day=(k=kid)=>{const d=S.kids[k].days,t=today();return d[t]=d[t]||{done:[],sec:0}};
+/* Today's plan: one video, one speaking task, and the games he most needs (least practised or lowest score) */
+function plan(k=kid){const d=day(k);if(d.plan&&d.plan.every(id=>A[k].some(a=>a.id===id)))return d.plan;
+ const need=a=>{const s=stat(k,a.id);return(s.total?s.right/s.total:.3)+Math.min(s.plays,8)*.08+Math.random()*.15};
+ const by=f=>A[k].filter(f).sort((a,b)=>need(a)-need(b)).map(a=>a.id),v=by(a=>a.v),t=by(a=>a.talky),g=by(a=>!a.v&&!a.talky);
+ d.plan=[v[0],...g.slice(0,KID[k].steps-2),t[0]];save();return d.plan}
+const act=(k,id)=>A[k].find(a=>a.id===id);
+const stickers=k=>Object.values(S.kids[k].days).filter(d=>d.won).length;
+
+function home(greet){const T=go();document.body.className=kid;const C=KID[kid],p=plan(),d=day(),next=p.find(id=>!d.done.includes(id)),n=stickers(kid);
+ const tiles=v=>A[kid].filter(a=>!!a.v===v).map(a=>{const s=stat(kid,a.id);return`<button class="tile" data-a="${a.id}">${E(a.i)}<b>${esc(a.t)}</b>${v?'':`<span class="lv" aria-label="Level ${s.level}">${[1,2,3].map(i=>`<i class="${s.plays&&i<=s.level?'on':''}"></i>`).join('')}</span>`}</button>`}).join('');
+ app.innerHTML=C.bg('')+`<div class="panel home"><div class="top"><button class="round" id="out" aria-label="Go out">${SVGI.home}</button><div class="stars">${SVGI.star}<span id="st">${K().stars}</span></div></div>
+ <div class="hello"><div>${C.art}</div><div class="today"><h1>${next?(kid==='joshua'?'Today\'s safari':'Today\'s mission'):'You did it all!'}</h1><div class="steps">${p.map(id=>`<span class="e ${d.done.includes(id)?'ok':''}">${act(kid,id).i}</span>`).join('')}</div>${next?`<button class="big" id="go">${d.done.length?'Keep going':'Start'}</button>`:`<div>Come back tomorrow for a new sticker.</div>`}</div></div>
+ <h2 class="lbl">Games</h2><div class="tiles">${tiles(false)}</div><h2 class="lbl">Videos</h2><div class="tiles">${tiles(true)}</div>
+ <h2 class="lbl">My stickers</h2><div class="book">${C.stick.map((s,i)=>i<n?`<span class="e">${s}</span>`:'<span class="no"></span>').join('')}</div></div>`;
+ $('#out').onclick=login;if(next)$('#go').onclick=()=>start(next);$$('[data-a]').forEach(b=>b.onclick=()=>start(b.dataset.a));
+ if(greet)speak(C.hi+(next?' Press the big button to start.':''))}
+
+function start(id){const lim=S.limit[kid];if(lim&&day().sec>=lim*60+(day().extra||0)*60)return rest();
+ const a=act(kid,id),s=stat(kid,id),T=go();playing=true;run(a,a.make(s.level,s.plays),T)}
+function rest(){go();app.innerHTML=KID[kid].bg('')+`<div class="panel centre"><div style="width:190px">${KID[kid].art}</div><div class="white"><h2>Time to rest!</h2><p>${KID[kid].buddy} is going to sleep. Go and play outside!</p></div><div class="row"><button class="big" id="bye">Bye bye</button><button class="big alt" id="more">Grown-up: 10 more minutes</button></div></div>`;
+ speak(`You worked so hard! ${KID[kid].buddy} is tired now. Go and play, and come back tomorrow.`);$('#bye').onclick=login;const k=kid;$('#more').onclick=()=>gate(()=>{kid=k;day().extra=(day().extra||0)+10;save();home()},()=>{kid=k;document.body.className=k;home()})}
+setInterval(()=>{if(playing&&kid&&!document.hidden){day().sec++;if(day().sec%15===0)save()}},1000);
+
+const YAY=['Well done!','Fantastic!','You got it!','Super work!','Brilliant!','Amazing!'];
+async function run(a,rounds,T){let ok=0,graded=0;
+ app.innerHTML=KID[kid].bg('')+`<div class="panel play"><div class="top"><button class="round" id="hm" aria-label="Home">${SVGI.home}</button><div class="bar"><i style="width:0"></i></div></div><div class="stage" id="stage"></div></div>`;
+ $('#hm').onclick=()=>home();
+ for(let i=0;i<rounds.length;i++){if(T!==tok)return;$('.bar i').style.width=(i/rounds.length*100)+'%';
+  const r=rounds[i],st=$('#stage');st.innerHTML='';scrollTo(0,0);
+  const res=await new Promise(done=>VIEW[r.k](r,st,done,T));if(T!==tok)return;
+  if(typeof res==='boolean'){graded++;if(res)ok++}}
+ $('.bar i').style.width='100%';finish(a,ok,graded,T)}
+
+function finish(a,ok,graded,T){const s={...stat(kid,a.id)},d=day(),score=graded?ok/graded:1,stars=score>=.8?3:score>=.5?2:1;
+ s.plays++;s.right+=ok;s.total+=graded;s.last=today();
+ if(graded){if(score>=.8){s.up=(s.up||0)+1;if(s.up>=2&&s.level<3){s.level++;s.up=0}}else{s.up=0;if(score<.4&&s.level>1)s.level--}}
+ K().acts[a.id]=s;K().stars+=stars;if(!d.done.includes(a.id))d.done.push(a.id);
+ const p=plan(),win=!d.won&&p.every(id=>d.done.includes(id));if(win)d.won=1;save();confetti();ding(1);
+ const nx=p.find(id=>!d.done.includes(id)),stk=win?KID[kid].stick[(stickers(kid)-1)%18]:'';
+ $('#stage').innerHTML=`<div style="width:170px">${KID[kid].art}</div><h2 style="font-size:44px">${win?'New sticker!':one(YAY)}</h2>${win?`<div class="e" style="font-size:120px;animation:hop 1s infinite">${stk}</div>`:`<div class="row">${SVGI.star.replace(/28/g,'76').repeat(stars)}</div>`}<div class="row">${nx?'<button class="big" id="nx">Next</button>':'<button class="big" id="hm2">Home</button>'}<button class="big alt" id="again">Play again</button></div>`;
+ speak(win?`Hooray, ${KID[kid].name}! You finished everything today. Here is a new sticker!`:`${one(YAY)} You got ${stars} star${stars>1?'s':''}!`);
+ if(nx)$('#nx').onclick=()=>start(nx);else $('#hm2').onclick=()=>home();$('#again').onclick=()=>start(a.id)}
+
+/* ============ ROUND SCREENS ============ */
+const head=(r)=>`<div class="ask"><button class="ear" id="ear" aria-label="Hear it again">${SVGI.ear}</button><span>${esc(r.ask)}</span></div>`;
+const hear=(r,t)=>{$('#ear').onclick=()=>speak(t||r.ask);return speak(t||r.ask)};
+const msg=(t,c)=>{const m=$('.say');if(m){m.textContent=t;m.className='say '+c}};
+async function good(say,T,done,first){ding(1);const y=one(YAY);msg(y,'g');await speak(y+' '+(say||''));await wait(300);if(T===tok)done(first)}
+
+const VIEW={
+pick(r,el,done,T){let miss=0,over=false;
+ el.innerHTML=head(r)+(r.show?`<div class="show">${r.show}</div>`:'')+`<div class="opts">${r.o.map(o=>`<button class="opt ${r.long?'long':''}" data-v="${esc(o.v)}"><span>${o.h}</span></button>`).join('')}</div><div class="say" role="status"></div>`;hear(r);
+ $$('.opt',el).forEach((b,i)=>b.onclick=()=>{if(over||b.classList.contains('no'))return;
+  if(r.o[i].v===r.a){over=true;$$('.opt',el).forEach(x=>x.classList.remove('glow'));b.classList.add('yes');good(r.o[i].s.length<40?(miss?r.hint:r.o[i].s):'',T,done,!miss);return}
+  miss++;ding(0);b.classList.add('no','shake');
+  if(miss>1||r.o.length===2){$$('.opt',el).find(x=>x.dataset.v===r.a).classList.add('glow');msg('Here is the answer. Tap it!','b');speak('Look, here is the answer. '+(r.hint||'')+' Tap it!')}
+  else{msg('Not that one. Try again!','b');speak('Not that one. '+(r.hint||'Try again!'))}})},
+
+build(r,el,done,T){let at=0,miss=0,run=0;const face=t=>r.face?r.face[t]:esc(t);
+ el.innerHTML=head(r)+(r.show?`<div class="show">${r.show}</div>`:'')+`<div class="slots ${r.many?'many':''}">${r.ans.map((_,i)=>`<div class="slot">${r.labels?`<small>${r.labels[i]}</small>`:''}</div>`).join('')}</div><div class="opts">${r.tiles.map((t,i)=>`<button class="opt" style="${r.many?'min-width:72px;min-height:68px;padding:6px 12px':''}" data-i="${i}">${`<span>${face(t)}</span>`}</button>`).join('')}</div><div class="say" role="status"></div>`;hear(r,r.speech);
+ $$('.opt',el).forEach((b,i)=>b.onclick=()=>{if(at>=r.ans.length||b.style.visibility==='hidden')return;const t=r.tiles[i];
+  if(t===r.ans[at]){const s=$$('.slot',el)[at];s.innerHTML=(r.labels?`<small>${r.labels[at]}</small>`:'')+face(t);s.classList.add('on');b.style.visibility='hidden';$$('.glow',el).forEach(x=>x.classList.remove('glow'));at++;run=0;msg('','');
+   if(at<r.ans.length)r.letters?sound(t):/[.?]/.test(t)&&t.length===1?ding(1):speak(t);
+   else{$$('.opt',el).forEach(x=>x.style.visibility='hidden');good(r.done,T,done,miss<=(r.many?1:0))}return}
+  miss++;run++;ding(0);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+  if(run>1){const j=r.tiles.findIndex((x,k)=>x===r.ans[at]&&$$('.opt',el)[k].style.visibility!=='hidden');$$('.opt',el)[j].classList.add('glow');msg('Tap the shining one.','b');speak('Tap the shining one.')}
+  else{msg('Try another one.','b');speak(r.hint||'Not yet. Try another one.')}})},
+
+count(r,el,done,T){let n=0;el.innerHTML=head(r)+`<div class="count"></div><div class="show">${Array.from({length:r.n},()=>`<button class="tapme e">${r.p}</button>`).join('')}</div>`;hear(r);
+ $$('.tapme',el).forEach(b=>b.onclick=async()=>{if(b.classList.contains('done'))return;b.classList.add('done');n++;$('.count',el).textContent=n;const sp=speak(WORDS[n]);
+  if(n===r.n){await sp;await wait(350);if(T!==tok)return;el.innerHTML='';VIEW.pick(pick('How many did you count?',objs(r.p,r.n),nums(r.n,1,10),String(r.n),'Count again with your finger.'),el,done,T)}})},
+
+blend(r,el,done,T){const w=[...r.w];let heard=new Set();
+ el.innerHTML=head(r)+`<div class="slots">${w.map(c=>`<button class="opt" data-c="${c}" style="font-size:72px;min-width:104px;background:#ffe08a">${c}</button>`).join('')}</div><button class="big alt" id="fast">Say it fast</button><div class="opts" id="ans" style="visibility:hidden"></div><div class="say" role="status"></div>`;hear(r);
+ const open=()=>{$('#ans').style.visibility='visible'};let miss=0,over=false;
+ $$('[data-c]',el).forEach((b,i)=>b.onclick=()=>{sound(b.dataset.c);heard.add(i);if(heard.size===w.length)open()});
+ $('#fast').onclick=async()=>{for(let i=0;i<w.length;i++){const b=$$('[data-c]',el)[i];if(!b||over)return;b.classList.add('glow');await sound(w[i]);b.classList.remove('glow')}open();if(T===tok)msg('What word is it? Tap the picture.','g')};
+ $('#ans').innerHTML=r.o.map(x=>`<button class="opt" data-w="${x[0]}">${E(x[1])}</button>`).join('');
+ $$('[data-w]',el).forEach(b=>b.onclick=()=>{if(over||b.classList.contains('no'))return;if(b.dataset.w===r.w){over=true;b.classList.add('yes');good(w.join('. ')+'. '+r.w+'!',T,done,!miss)}else{miss++;ding(0);b.classList.add('no','shake');if(miss>1)$$('[data-w]',el).find(x=>x.dataset.w===r.w).classList.add('glow');msg('That is '+b.dataset.w+'. Try again!','b');speak(`That is ${b.dataset.w}. Listen again, and try.`)}})},
+
+page(r,el,done){el.innerHTML=head(r)+`<div class="show">${E(r.pic)}</div><div class="page">${words(r.text)}</div><button class="big" id="nx">Next</button>`;hear(r,r.text);wordTaps(el);$('#nx').onclick=()=>done()},
+
+read(r,el,done,T){el.innerHTML=head(r)+`<div class="show">${E(r.pic)}</div><div class="page">${words(r.text)}</div><div id="tk"></div>`;hear(r);wordTaps(el);
+ recorder($('#tk'),r.ask+' '+r.text,()=>{ // self-check: compare own reading with the model
+  $('#tk').innerHTML=`<div class="ask" style="margin-bottom:16px">Now check! Did your words match?</div><div class="row"><button class="big alt" id="me">Hear me</button><button class="big alt" id="zip">Hear Zip</button></div><div class="row" style="margin-top:16px"><button class="big" id="yes">Yes, they match</button><button class="big" id="fix">I will read it again</button></div>`;
+  speak('Listen to you, then listen to Zip. Did your words match?');const u=lastUrl;$('#me').disabled=!u;$('#me').onclick=()=>playUrl(u);
+  $('#zip').onclick=async()=>{const ws=$$('.w',el);for(const w of ws){if(T!==tok||!$('#zip'))return;w.classList.add('on');await speak(w.textContent);w.classList.remove('on')}};
+  $('#yes').onclick=()=>good('Great reading!',T,()=>done());$('#fix').onclick=()=>{VIEW.read(r,el,done,T)}},T)},
+
+talk(r,el,done,T){el.innerHTML=head(r)+`<div class="show">${r.show}</div><div id="tk"></div>`;hear(r);recorder($('#tk'),r.ask,()=>good('I love hearing your voice!',T,()=>done()),T)},
+
+do(r,el,done,T){el.innerHTML=head(r)+`<div class="show">${r.show}</div><button class="big" id="did">I did it!</button><div class="say"></div>`;hear(r);let c=0;$('#did').onclick=()=>{if(c++)return;good('High five!',T,()=>done())}},
+
+mirror(r,el,done,T){let left=r.cells.length,miss=0;const need=new Set(r.cells.map(c=>Math.floor(c/10)*10+(5-c%10)));
+ el.innerHTML=head(r)+`<div class="mir">${Array.from({length:30},(_,i)=>{const id=Math.floor(i/6)*10+i%6;return id%10<3?`<div class="${r.cells.includes(id)?'f':''}"></div>`:`<button data-m="${id}" aria-label="square"></button>`}).join('')}</div><div class="say" role="status"></div>`;hear(r,'Make both sides the same. The orange line is a mirror!');
+ $$('[data-m]',el).forEach(b=>b.onclick=()=>{if(b.classList.contains('f')||!left)return;if(need.has(+b.dataset.m)){b.classList.add('f');left--;ding(1);if(!left)good('Both sides match. That is symmetry!',T,done,miss<=1)}else{miss++;ding(0);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');msg('Look at the other side of the mirror.','b');if(miss%2===0){const n=$$('[data-m]',el).find(x=>need.has(+x.dataset.m)&&!x.classList.contains('f'));n.classList.add('glow');setTimeout(()=>n.classList.remove('glow'),1800)}speak('Look at the other side of the mirror.')}})},
+
+trace(r,el,done,T){el.innerHTML=head(r)+`<canvas class="tr" width="600" height="840" aria-label="Trace ${r.g}"></canvas><div class="row"><button class="big alt" id="show">Show me</button><button class="big alt" id="clr">Clean</button></div><div class="say" role="status"></div>`;hear(r);
+ const cv=$('canvas',el),x=cv.getContext('2d'),Z=6,P=TRACE[r.g].map(d=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const L=p.getTotalLength(),n=Math.max(8,Math.round(L/6));return Array.from({length:n+1},(_,i)=>{const q=p.getPointAtLength(L*i/n);return[q.x,q.y]})});
+ let ink=[],down=false,over=false,tries=0,dot=null,hit=P.map(p=>p.map(()=>false)),off=0,tot=0;
+ const line=(pts,w,c,dash=[])=>{x.lineWidth=w;x.strokeStyle=c;x.lineCap=x.lineJoin='round';x.setLineDash(dash);x.beginPath();pts.forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0]*Z,p[1]*Z));x.stroke();x.setLineDash([])};
+ const draw=()=>{x.clearRect(0,0,600,840);P.forEach(p=>line(p,104,'#f3dfae'));P.forEach(p=>line(p,6,'#b98d2f',[4,20]));ink.forEach(s=>line(s,56,'#d9480f'));
+  const k=hit.findIndex(h=>h.filter(Boolean).length<h.length*.85);if(k>=0&&!over){const[a,b]=P[k][0];x.fillStyle='#1e8e4e';x.beginPath();x.arc(a*Z,b*Z,30,0,7);x.fill();x.fillStyle='#fff';x.font='bold 36px Andika,sans-serif';x.textAlign='center';x.fillText(k+1,a*Z,b*Z+13)}
+  if(dot){x.fillStyle='#2563eb';x.beginPath();x.arc(dot[0]*Z,dot[1]*Z,34,0,7);x.fill()}};draw();
+ const reset=()=>{ink=[];hit=P.map(p=>p.map(()=>false));off=tot=0;draw()};
+ const pos=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.width*100,(e.clientY-b.top)/b.height*140]};
+ const add=p=>{const s=ink[ink.length-1],q=s[s.length-1]||p,n=Math.max(1,Math.ceil(Math.hypot(p[0]-q[0],p[1]-q[1])/4));for(let i=1;i<=n;i++){const m=[q[0]+(p[0]-q[0])*i/n,q[1]+(p[1]-q[1])*i/n];let near=false;P.forEach((st,a)=>st.forEach((t,b)=>{if(Math.hypot(t[0]-m[0],t[1]-m[1])<13){near=true;hit[a][b]=true}}));tot++;if(!near)off++}s.push(p);draw()};
+ cv.onpointerdown=e=>{if(over)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}down=true;ink.push([]);add(pos(e))};
+ cv.onpointermove=e=>{if(down&&!over)add(pos(e))};
+ cv.onpointerup=cv.onpointercancel=()=>{if(!down)return;down=false;const all=hit.every(h=>h.filter(Boolean).length>=h.length*.85);
+  if(all&&off/tot<.35){over=true;draw();good(/\d/.test(r.g)?'Number '+r.g:'',T,done,tries===0)}
+  else if(off>12&&off/tot>=.35){tries++;msg('Stay on the yellow road!','b');speak('Oops! Stay on the yellow road. Try again.');setTimeout(()=>{if(T===tok&&!over)reset()},900)}else draw()};
+ $('#clr').onclick=reset;let busy=false;$('#show').onclick=async()=>{if(busy)return;busy=true;reset();for(const p of P){for(const q of p){if(T!==tok||down)break;dot=q;draw();await wait(35)}await wait(200)}dot=null;busy=false;if(T===tok)draw()}},
+
+video(r,el,done,T){el.innerHTML=head(r)+`<div class="vid"><div id="yt" style="padding:20px">Loading the video. You need the internet for this.</div></div><button class="big" id="seen">I watched it!</button>`;hear(r);
+ let fin=false,pl;const end=()=>{if(fin)return;fin=true;try{pl.destroy()}catch(e){}if(T===tok)done()};$('#seen').onclick=end;
+ if(location.protocol==='file:'){$('#yt').textContent='Videos play once this page is on your GitHub website. Press the button to carry on.';return}
+ YTready().then(()=>{if(T!==tok||fin||!$('#yt'))return;pl=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:r.id,playerVars:{rel:0,playsinline:1,modestbranding:1},events:{onStateChange:e=>{if(e.data===0)end()},onError:()=>{const v=$('.vid');if(v)v.innerHTML='<p>This video is not working today. Press the button to carry on.</p>'}}})}).catch(()=>{const y=$('#yt');if(y)y.textContent='The video could not load. Check the internet, or press the button to carry on.'})}
+};
+let ytp;const YTready=()=>ytp||(ytp=new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytp=null;no()};document.head.append(s)}));
+const words=t=>t.split(' ').map(w=>`<button class="w">${esc(w)}</button>`).join(' ');
+const wordTaps=el=>$$('.w',el).forEach(w=>w.onclick=()=>{w.classList.add('on');speak(w.textContent).then(()=>w.classList.remove('on'))});
+
+/* ============ VOICE NOTES ============ */
+let mr=null,lastUrl=null;
+function stopRec(){if(mr){try{mr.onstop=null;mr.stop()}catch(e){}mr.stream.getTracks().forEach(t=>t.stop());mr=null}}
+async function record(onDone,maxMs){const stream=await navigator.mediaDevices.getUserMedia({audio:true});const m=mr=new MediaRecorder(stream),bits=[];m.ondataavailable=e=>e.data.size&&bits.push(e.data);
+ m.onstop=()=>{clearTimeout(t);stream.getTracks().forEach(x=>x.stop());mr=null;onDone(new Blob(bits,{type:m.mimeType||'audio/webm'}))};m.start();const t=setTimeout(()=>m.state==='recording'&&m.stop(),maxMs);return m}
+function recorder(box,prompt,next,T){lastUrl=null;const who=kid;
+ const idle=()=>{box.innerHTML=`<div style="display:grid;justify-items:center;gap:18px"><button class="rec" id="rec" aria-label="Record"><i></i></button><b id="rt">Press and talk</b><button class="big alt" id="skip">I said it out loud</button></div>`;
+  $('#skip').onclick=next;let live=null,busy=false;$('#rec').onclick=async()=>{if(live){live.stop();return}if(busy)return;busy=true;hush();
+   try{live=await record(async b=>{if(T!==tok)return;lastUrl=URL.createObjectURL(b);
+     DB.put('notes',{id:Date.now(),kid:who,prompt,blob:b}).then(async()=>{const a=(await DB.all('notes')).filter(n=>n.kid===who).sort((x,y)=>y.id-x.id);for(const n of a.slice(40))await DB.del('notes',n.id)}).catch(()=>{});after()},60000);
+    if(T!==tok){stopRec();return}$('#rec').classList.add('live');$('#rt').textContent='I am listening. Press to stop.';$('#skip').style.visibility='hidden'}
+   catch(e){busy=false;$('#rt').textContent='The microphone is off. Say it out loud, then press the button.'}}};
+ const after=()=>{box.innerHTML=`<div class="row"><button class="big alt" id="pl">Hear me</button><button class="big alt" id="re">Again</button><button class="big" id="ok">Done</button></div>`;playUrl(lastUrl);$('#pl').onclick=()=>playUrl(lastUrl);$('#re').onclick=()=>{hush();idle()};$('#ok').onclick=()=>{hush();next()}};
+ idle()}
+
+/* ============ GROWN-UPS ============ */
+function gate(yes,no=login){go();document.body.className='';const a=rng(12,19),b=rng(6,9);
+ app.innerHTML=`<div class="adult"><div class="in" style="max-width:460px"><h1>Grown-ups only</h1><p>What is ${a} × ${b}?</p><form class="row" style="justify-content:flex-start"><input id="gate" inputmode="numeric" autocomplete="off" aria-label="Answer" style="width:120px"><button class="btn on">Open</button><button class="btn" type="button" id="gb">Back</button></form><p id="ge" role="status"></p></div></div>`;
+ $('#gate').focus();$('form').onsubmit=e=>{e.preventDefault();if(+$('#gate').value===a*b)yes();else $('#ge').textContent='That is not right. Try again.'};$('#gb').onclick=no}
+
+async function adult(k){k=KID[k]?k:'cyrus';const T=go();document.body.className='';const o=S.kids[k],acts=A[k],notes=(await DB.all('notes')).filter(n=>n.kid===k).sort((a,b)=>b.id-a.id);if(T!==tok)return;
+ const pct=a=>{const s=stat(k,a.id);return s.total?Math.round(s.right/s.total*100):null};
+ const weak=acts.filter(a=>pct(a)!==null&&stat(k,a.id).total>=4&&pct(a)<70).sort((a,b)=>pct(a)-pct(b)).slice(0,3);
+ const ds=Object.keys(o.days).filter(d=>o.days[d].done.length).sort().slice(-7).reverse();
+ app.innerHTML=`<div class="adult"><div class="in"><div class="item" style="border:0"><h1 style="flex:1">Progress</h1><button class="btn" id="x">Back to the boys</button></div>
+ <div class="tabs">${['cyrus','joshua'].map(x=>`<button class="btn ${x===k?'on':''}" data-k="${x}">${KID[x].name}</button>`).join('')}</div>
+ <p>${o.stars} stars, ${stickers(k)} sticker${stickers(k)===1?'':'s'}. ${weak.length?'Sit with him on: <b>'+weak.map(a=>esc(a.t)).join(', ')+'</b>.':'Once he has played a few games, the ones he finds hardest show here.'}</p>
+ <h2>Voice notes</h2>${notes.length?notes.slice(0,15).map((n,i)=>`<div class="item"><div style="flex:1 1 240px">${esc(n.prompt)}<br><small>${new Date(n.id).toLocaleString()}</small></div><audio controls data-n="${i}"></audio><button class="btn" data-del="${n.id}">Delete</button></div>`).join(''):'<p>No voice notes on this device yet.</p>'}
+ <h2>Report targets and how he is doing</h2>${acts.map(a=>{const s=stat(k,a.id),p=pct(a);return`<div class="skill"><div><b>${esc(a.t)}</b><p>${esc(a.aim)}</p></div><div>${s.plays?`Played ${s.plays}${a.v?'':`, level ${s.level}`}`:'Not played yet'}${p===null?'':`<br>${p}% right first time<div class="meter"><i style="width:${p}%"></i></div>`}</div></div>`}).join('')}
+ <h2>Last days</h2>${ds.length?ds.map(d=>`<div class="item"><b>${d}</b><span>${o.days[d].done.map(id=>esc((act(k,id)||{t:''}).t)).join(', ')}</span><span>${Math.round(o.days[d].sec/60)} min</span></div>`).join(''):'<p>No activities yet.</p>'}
+ <h2>Settings</h2>
+ <div class="item"><label for="lim" style="flex:1">${KID[k].name}'s play time each day</label><select id="lim">${[[15,'15 minutes'],[20,'20 minutes'],[30,'30 minutes'],[45,'45 minutes'],[60,'1 hour'],[0,'No limit']].map(([v,t])=>`<option value="${v}" ${S.limit[k]===v?'selected':''}>${t}</option>`).join('')}</select></div>
+ <div class="item"><label for="rate" style="flex:1">Talking speed</label><select id="rate">${[[.7,'Slow'],[.85,'Normal'],[1,'Fast']].map(([v,t])=>`<option value="${v}" ${S.rate===v?'selected':''}>${t}</option>`).join('')}</select></div>
+ <div class="item"><label for="np" style="flex:1">${KID[k].name}'s password (on this device)</label><input id="np" autocomplete="off" value="${esc(passOf(k))}" style="width:180px"><button class="btn" id="ns">Save</button><span id="nm" role="status"></span></div>
+ <h2>Record the letter sounds in your own voice</h2><p>The device's voice is not good at short letter sounds. Press a letter, say its sound (not its name), and press again to stop. Joshua's word game then uses your voice.</p><div class="snd">${[...'abcdefghijklmnopqrstuvwxyz'].map(c=>`<button data-s="${c}" class="${SOUNDS[c]?'has':''}">${c}</button>`).join('')}</div><p id="sm" role="status"></p>
+ <h2>Progress on all your devices</h2><div id="sync"></div></div></div>`;
+ $('#x').onclick=login;$$('[data-k]').forEach(b=>b.onclick=()=>adult(b.dataset.k));
+ $$('audio[data-n]').forEach(a=>a.src=URL.createObjectURL(notes[+a.dataset.n].blob));$$('[data-del]').forEach(b=>b.onclick=async()=>{await DB.del('notes',+b.dataset.del);b.closest('.item').remove()});
+ $('#lim').onchange=e=>{S.limit[k]=+e.target.value;save()};$('#rate').onchange=e=>{S.rate=+e.target.value;save();speak('This is how fast I talk.')};
+ $('#ns').onclick=()=>{const v=$('#np').value.trim();if(!v){$('#nm').textContent='Type a password first.';return}S.pass[k]=v;save();$('#nm').textContent='Saved.'};
+ let live=null,busy=false;$$('[data-s]').forEach(b=>b.onclick=async()=>{const c=b.dataset.s;if(live){live.stop();return}if(busy)return;busy=true;try{live=await record(async blob=>{live=null;busy=false;await DB.put('sounds',{id:c,blob}).catch(()=>{});SOUNDS[c]=URL.createObjectURL(blob);b.className='has';$('#sm').textContent='Saved the sound for '+c+'.';playUrl(SOUNDS[c])},5000);b.className='live';$('#sm').textContent='Recording '+c+'. Press again to stop.'}catch(e){busy=false;$('#sm').textContent='The microphone is blocked. Allow it in the browser and try again.'}});
+ Sync.panel($('#sync'))}
+
+/* ============ OPTIONAL FIREBASE SYNC (scores only, never voice notes) ============ */
+function mergeIn(r){if(!r||!r.kids)return;for(const k of['joshua','cyrus']){const a=S.kids[k],b=r.kids[k];if(!b)continue;a.stars=Math.max(a.stars,b.stars||0);
+ for(const id in b.acts||{})if(!a.acts[id]||b.acts[id].plays>a.acts[id].plays)a.acts[id]=b.acts[id];
+ for(const d in b.days||{}){const x=a.days[d],y=b.days[d];if(!x)a.days[d]=y;else{x.done=[...new Set([...x.done,...y.done])];x.sec=Math.max(x.sec,y.sec);x.won=x.won||y.won||0;if(y.plan)x.plan=y.plan}}}
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const Sync={user:null,err:'',async init(){if(!FIREBASE)return;try{const b='https://www.gstatic.com/firebasejs/10.12.2/firebase-',[ap,au,fs]=await Promise.all(['app','auth','firestore'].map(m=>import(b+m+'.js')));const x=ap.initializeApp(FIREBASE);this.au=au;this.fs=fs;this.auth=au.getAuth(x);this.db=fs.getFirestore(x);
+  au.onAuthStateChanged(this.auth,async u=>{this.user=u;this.ready=false;if(u){try{const s=await fs.getDoc(this.ref());if(s.exists())mergeIn(s.data());this.ready=true;this.err='';this.push()}catch(e){this.err='Signed in, but the database refused. Check the Firestore rules.'}}const p=$('#sync');if(p)this.panel(p)})}catch(e){this.err='Could not reach Firebase.'}},
+ ref(){return this.fs.doc(this.db,'families',this.user.uid)},
+ push(){if(!this.user||!this.ready)return;clearTimeout(this.t);this.t=setTimeout(async()=>{try{const s=await this.fs.getDoc(this.ref());if(s.exists())mergeIn(s.data());await this.fs.setDoc(this.ref(),JSON.parse(JSON.stringify({kids:S.kids})))}catch(e){this.err='Last save to the cloud failed.'}},2500)},
+ panel(el){if(!FIREBASE){el.innerHTML='<p>Off. Scores are kept on this device only. To see them from your phone too, add your Firebase settings at the top of index.html.</p>';return}
+  el.innerHTML=`<p>${this.err?esc(this.err)+' ':''}${this.user?'Signed in as '+esc(this.user.email)+'. Scores are shared with every device where you sign in. Voice notes stay on the device.':'Sign in once on each device with your own Google account.'}</p><button class="btn on" id="sg">${this.user?'Sign out':'Sign in with Google'}</button>`;
+  $('#sg').onclick=()=>this.user?this.au.signOut(this.auth):this.auth?this.au.signInWithPopup(this.auth,new this.au.GoogleAuthProvider()).catch(()=>{this.err='Sign-in did not finish.';this.panel(el)}):0}};
+
+/* A link ending in #joshua or #cyrus opens that boy's door straight away. */
+{const h=location.hash.slice(1);Sync.init();KID[h]?pass(h):login()}
+</script>
+</body>
+</html>
